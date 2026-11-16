@@ -1,4 +1,14 @@
 const projects = {
+  qada: {
+    category: '05 / Personal Android app', title: 'Qada Tracker',
+    intro: 'A personal prayer journal that keeps daily records and qada balances clear, without turning unrecorded prayers into assumed misses.',
+    sections: [
+      { heading: 'The idea', text: 'An Android app for recording daily prayers, reviewing earlier dates, and tracking replacement prayers. Records stay on the phone unless the user explicitly exports a backup.' },
+      { heading: 'What I built', items: ['Today, History, Qada, and Progress views with explicit performed, missed, unrecorded, and exempt states; starting balances and replacement entries with undo.', 'Malaysian prayer times from the WaktuSolat API using JAKIM timetables, saved places, optional foreground location, and cached calendars.', 'Opt-in local prayer alerts and daily check-in reminders, plus a native Android home-screen widget that shares the journal with the app.', 'A guided walkthrough, light and dark appearance, reduced-motion support, and validated, versioned JSON backup and restore.'] },
+      { heading: 'Engineering focus', text: 'Serialized app mutations and atomic SQLite updates protect saved records. Compare-and-swap retries coordinate app and widget writes. Automated Flutter and Android tests cover journal rules, persistence, reminders, widgets, and accessible layouts.' }
+    ], tech: 'Flutter · Dart · Riverpod · Drift / SQLite · Kotlin · Android · Local notifications',
+    repository: 'https://github.com/zulhisyamsofi/qada-tracker'
+  },
   workflow: {
     category: '01 / Enterprise systems', title: 'Enterprise Workflow Platform',
     intro: 'Making complex work flow, from the interface to the database.',
@@ -172,6 +182,17 @@ document.querySelectorAll('[data-project]').forEach(button => button.addEventLis
       body.append(list);
     }
   });
+  if (project.repository) {
+    const paragraph = document.createElement('p');
+    const link = document.createElement('a');
+    link.className = 'text-link';
+    link.href = project.repository;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View Qada Tracker on GitHub ↗';
+    paragraph.append(link);
+    body.append(paragraph);
+  }
   dialog.showModal();
   dialog.scrollTop = 0;
   document.querySelector('.dialog-close').focus({ preventScroll: true });
