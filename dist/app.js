@@ -25,15 +25,6 @@ const projects = {
       { heading: 'What I built', items: ['A PowerShell-based Git release assistant with a guided questionnaire for release preparation and post-production synchronization.', 'Repository and branch validation, temporary branch preparation, companion-module alignment, backend Maven builds, and GitLab merge-request creation.', 'Saved run state and resume behavior, local-change preservation, and explicit conflict-handling paths.', 'Local Android build launchers that package the current working tree and copy timestamped APKs into an output folder.'] },
       { heading: 'Designed for review', text: 'The assistant prepares merge requests for human review. It does not approve or merge protected branches. Ambiguous conflict cases can stop for manual resolution.' }
     ], tech: 'PowerShell · Git · GitLab · Maven · npm · Gulp · Capacitor · Gradle'
-  },
-  security: {
-    category: '04 / Operations · Proof of concept', title: 'Credential-store migration',
-    intro: 'Exploring a controlled path from configuration literals to an Elytron credential store.',
-    sections: [
-      { heading: 'The scope', text: 'An isolated, non-HA JBoss EAP 7.4 proof of concept with a documented migration and rollback approach.' },
-      { heading: 'My contribution', items: ['Review configuration for hardcoded credential exposure and prepare a value-redacted inventory.', 'Set up and verify a separate Elytron credential-store proof-of-concept configuration.', 'Document the migration sequence, validation steps, remaining rollout considerations, and rollback route.'] },
-      { heading: 'Status', text: 'Verified as an isolated proof of concept. This portfolio does not represent it as a completed production rollout.' }
-    ], tech: 'JBoss EAP 7.4 · Elytron · Configuration review · Migration documentation'
   }
 };
 
