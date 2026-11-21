@@ -19,7 +19,7 @@
   function applyTheme() {
     const theme = preference ?? (deviceTheme.matches ? 'dark' : 'light');
     root.dataset.theme = theme;
-    themeColor?.setAttribute('content', theme === 'dark' ? '#080b10' : '#f2f6f4');
+    themeColor?.setAttribute('content', theme === 'dark' ? '#080b10' : '#ffffff');
     if (toggle) {
       toggle.setAttribute('aria-pressed', String(theme === 'dark'));
       toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
