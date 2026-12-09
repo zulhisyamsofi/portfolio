@@ -12,8 +12,8 @@ const projects = {
     category: '02 / Hybrid mobile', title: 'Mobile Financing App',
     intro: 'Supporting a customer onboarding and financing experience across Android and iOS.',
     sections: [
-      { heading: 'The context', text: 'A client-facing application covering registration, financing applications, application status, document uploads, OTP, notifications, branch lookup, and optional eKYC flows with MyKad and selfie capture.' },
-      { heading: 'My contribution', items: ['Maintain Ionic, Angular, JavaScript, and TypeScript workflows and their REST API integrations.', 'Implement platform-compliance upgrades, including Android SDK 36, Capacitor 8, native packages, Gradle tooling, and related plugins.', 'Support Android and iOS release readiness through builds, Capacitor sync, signing, provisioning, TestFlight, Google Play Console, and App Store Connect.', 'Address vulnerable dependencies and pentest findings across authentication, SSL pinning, uploads and PDF viewing, camera/location permissions, and OTP flows.'] },
+      { heading: 'The context', text: 'A client-facing application covering registration, financing applications, application status, document uploads, notifications, branch lookup, and optional identity verification.' },
+      { heading: 'My contribution', items: ['Maintain Ionic, Angular, JavaScript, and TypeScript workflows and their REST API integrations.', 'Implement platform-compliance upgrades, including Android SDK 36, Capacitor 8, native packages, Gradle tooling, and related plugins.', 'Support Android and iOS release readiness through builds, Capacitor sync, signing, provisioning, TestFlight, Google Play Console, and App Store Connect.', 'Update dependencies and support security testing and remediation.'] },
       { heading: 'Across the delivery cycle', text: 'The work connects frontend behavior, native platform requirements, backend integration, QAT/UAT investigation, and store release preparation.' }
     ], tech: 'Angular · Ionic · Capacitor · JavaScript · TypeScript · REST APIs · Android Studio · Xcode'
   },
