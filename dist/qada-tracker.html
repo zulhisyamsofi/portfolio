@@ -24,7 +24,7 @@
       </button>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="qada-hero container" aria-labelledby="page-title">
       <div class="qada-intro">
         <div class="section-label"><span></span>Personal project / Android</div>
@@ -36,6 +36,7 @@
           <a class="text-link" href="#screens">View screenshots <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="https://github.com/zulhisyamsofi/qada-tracker" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
         </div>
+        <p class="qada-release">The web demo starts with sample records and sample prayer times. Edits stay in this browser’s storage. Use sample data and keep personal backups out of the demo.</p>
       </div>
       <figure class="qada-hero-device">
         <a href="assets/qada/today-dark.png" aria-label="Open full-size Today dark-theme preview"><img src="assets/qada/today-dark.png" alt="Qada Tracker Today in dark mode, with a daily progress count and individual prayer records" width="780" height="1688" fetchpriority="high"></a>
@@ -54,7 +55,7 @@
         <figure><a href="assets/qada/today-light.png" aria-label="Open full-size Today light-theme preview"><img src="assets/qada/today-light.png" alt="Today in light mode showing prayer times, two recorded prayers, and navigation" width="780" height="1688" loading="lazy"></a><figcaption><strong>01 / Today, in light</strong>Daily records and prayer times, together.</figcaption></figure>
         <figure><a href="assets/qada/today-dark.png" aria-label="Open full-size Today dark-theme preview"><img src="assets/qada/today-dark.png" alt="Today in dark mode with mint accents and separate performed and unrecorded prayer states" width="780" height="1688" loading="lazy"></a><figcaption><strong>02 / Today, in dark</strong>A softer view for quieter moments.</figcaption></figure>
         <figure><a href="assets/qada/history-light.png" aria-label="Open full-size History light-theme preview"><img src="assets/qada/history-light.png" alt="Qada Tracker History calendar and prayer records in light mode, using sample data" width="780" height="1688" loading="lazy"></a><figcaption><strong>03 / A clearer history</strong>Revisit earlier dates and review your prayer records.</figcaption></figure>
-        <p class="qada-gallery-note">Current v1.35.0 previews from the public repository, rendered by Flutter with synthetic records and mocked prayer times. These are app UI captures, not physical-device screenshots or personal prayer records. Select an image to see it full size.</p>
+        <p class="qada-gallery-note">Version 1.35.0 app previews rendered by Flutter with synthetic records and sample prayer times. Select an image to see it full size.</p>
       </div>
     </section>
     <section class="container section section-border" aria-labelledby="features-title">
@@ -69,16 +70,16 @@
       </dl>
     </section>
     <section class="container section section-border qada-privacy" id="privacy" aria-labelledby="privacy-title">
-      <div><div class="section-label"><span></span>Private by design</div><h2 id="privacy-title">Your journal.<br><em>On your phone.</em></h2><p>Built with Flutter, Dart, Riverpod, Drift / SQLite, and native Android integration.</p></div>
+      <div><div class="section-label"><span></span>Android app privacy</div><h2 id="privacy-title">Your journal.<br><em>On your phone.</em></h2><p>Built with Flutter, Dart, Riverpod, Drift / SQLite, and native Android integration.</p><p><a class="text-link" href="https://github.com/zulhisyamsofi/qada-tracker/blob/main/PRIVACY.md">Qada Tracker privacy details</a></p></div>
       <div class="qada-answers">
         <details open><summary>No ads. No account required.</summary><p>The journal has no advertising or account sign-in. Recording and reviewing prayers happens on your device.</p></details>
         <details open><summary>No cloud journal storage.</summary><p>Prayer records are saved locally in SQLite. There is no automatic journal upload or cloud backup. Explicit exports are plain-text JSON files, not encrypted backups.</p></details>
-        <details><summary>What uses the internet?</summary><p>The app downloads prayer timetables from WaktuSolat using JAKIM data. Place coordinates resolve your prayer zone. Optional device location is requested only when you choose it; the app does not request background location.</p></details>
+        <details><summary>What uses the internet?</summary><p>The Android app sends selected place coordinates to WaktuSolat to find your prayer zone and download JAKIM-based timetables. This applies to places selected from the list and places chosen using device location. The app requests device location only when you choose that option.</p></details>
         <details><summary>Can I explore the source?</summary><p>Yes. The repository is public for portfolio review and local evaluation. The original code remains all rights reserved, with no open-source reuse license granted. This personal Android project is not published on Google Play.</p></details>
       </div>
     </section>
     <section class="qada-end container section section-border"><div class="section-label"><span></span>Built with care</div><h2>A personal project.<br><em>A purposeful practice.</em></h2><p>Explore the implementation, follow its development, or come back to see what I’m building next.</p><div class="qada-actions"><a class="button button-primary" href="https://github.com/zulhisyamsofi/qada-tracker" target="_blank" rel="noopener noreferrer">Explore the repository <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a><a class="text-link" href="index.html#work">Back to the portfolio</a></div><p class="qada-release">The repository is public for source review and local evaluation.</p></section>
   </main>
-  <footer class="footer container"><span>Hisyam Sofi / Qada Tracker</span><a class="text-link" href="#main">Back to top ↑</a></footer>
+  <footer class="footer container"><span>Hisyam Sofi / Qada Tracker</span><a class="text-link" href="index.html#privacy">Portfolio privacy</a><a class="text-link" href="#main">Back to top ↑</a></footer>
 </body>
 </html>
