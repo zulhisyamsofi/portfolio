@@ -1,37 +1,35 @@
-# Hisyam Sofi — Portfolio
+# Hisyam Sofi, portfolio
 
-A responsive, single-page engineering portfolio with a liquid glass navigation bar, generated glass artwork, scroll reveals, active section tracking, and project case-study dialogs.
+A single-page personal portfolio. Plain HTML, CSS and JavaScript, with no build step and no runtime dependencies.
+
+Live at https://zulhisyamsofi.github.io/portfolio/
 
 ## Run locally
 
-Requires Node.js 20 or newer. There are no runtime dependencies or build steps.
+Requires Node.js 20 or newer.
 
-```powershell
-Set-Location 'D:\Documents\Resume\Hisyam-Portfolio'
+```
 npm start
 ```
 
-Open http://127.0.0.1:4173. Stop the server with Ctrl+C. Reload the browser after editing files.
+Open http://127.0.0.1:4173 and reload after editing.
 
 ## Source
 
-- `dist/index.html`: page content, career, skills, education, contact links.
-- `dist/styles.css`: visual system, responsive layouts, reduced-motion styles.
-- `dist/app.js`: case-study content, navigation, reveal motion, dialogs, email copying, and Malaysia clock.
-- `dist/assets/`: self-hosted generated WebP artwork, Inter font, and favicon.
-- `.openai/hosting.json`: private Sites deployment identity and static output directory.
-- `server.mjs`: dependency-free local preview server, bound to loopback.
+- `dist/index.html`: all page content.
+- `dist/styles.css`: layout and type. Desktop above 820px, one column below.
+- `dist/app.js`: the scroll engine and one scene per animated section.
+- `dist/qada-tracker.html`: forwards the address used on the résumé to the Qada Tracker section.
+- `dist/assets/`: Host Grotesk, the app screens, favicon and social preview.
 
-## Behavior
+Pushing to `master` deploys `dist/` to GitHub Pages.
 
-The sticky navigation scrolls to each section and highlights the section in view. Mobile uses a collapsible navigation menu. Project buttons open native, keyboard-accessible dialogs with Escape support and focus restoration. The timeline and full toolkit use native disclosure elements.
+## Scroll animation
 
-Motion follows the system preference on first visit and can be changed with the footer control. The explicit preference is stored locally. Content remains visible without JavaScript. Links, email, and disclosures still work. Case-study dialogs and enhanced motion require JavaScript.
+`scene(selector, draw)` calls `draw(progress, element)` with eased progress from 0 to 1. Pinned scenes measure progress through a tall section with a sticky stage. When the visitor prefers reduced motion, pinned scenes step between fixed stops and other scenes show their final state.
 
-Email links open the visitor's email client. There is no contact-form backend, analytics, authentication implementation, or API key in the source. The published Site is initially owner-private; its hosting access gate is managed by Sites.
+## Content
 
-## Content provenance
+Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from version 1.37.0 with sample records and sample prayer times. Test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
 
-Experience, education, contact links, and the main technical skills were taken from the current local software-engineer résumé on 12 November 2026. Additional project descriptions use the user's established engineering work and the release assistant's local README. The JBoss work is explicitly an isolated proof of concept, not a production rollout. Generated project images are labeled conceptual illustrations.
-
-The Inter font is self-hosted under the SIL Open Font License; see `dist/assets/Inter-OFL.txt`. Generated artwork was created for this portfolio.
+Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`.

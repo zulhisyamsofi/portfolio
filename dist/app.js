@@ -1,202 +1,51 @@
-const projects = {
-  workflow: {
-    category: '01 / Enterprise systems', title: 'Enterprise Workflow Platform',
-    intro: 'Making complex work flow, from the interface to the database.',
-    sections: [
-      { heading: 'The context', text: 'An internal workflow and work-management application supporting task, defect, backlog, project, activity, reporting, and operational processes.' },
-      { heading: 'My contribution', items: ['Implement full-stack changes across CUBA screen controllers, XML descriptors, reusable fragments, Java service contracts and beans, entities, and Oracle queries.', 'Build workflow-aware search and CRUD safeguards, role-filtered lookups, status and deadline indicators, Excel export, and reusable TwinColumn lookups.', 'Improve Task and Defect workflows, project module/member management, Quick Access, comments, and activity views.', 'Trace defects through source, logs, stack traces, and SQL, then verify with focused compilation, theme builds, XML checks, and scoped Git review.'] },
-      { heading: 'How I approach it', text: 'Understand the business rule, trace the data path, and make a focused change across the layers that own the behavior.' }
-    ], tech: 'Java · CUBA Platform 7.2 · Vaadin · Spring services · Oracle · JPA / JPQL · SCSS · Tomcat'
-  },
-  mobile: {
-    category: '02 / Hybrid mobile', title: 'Mobile Financing App',
-    intro: 'Supporting a customer onboarding and financing experience across Android and iOS.',
-    sections: [
-      { heading: 'The context', text: 'A client-facing application covering registration, financing applications, application status, document uploads, notifications, branch lookup, and optional identity verification.' },
-      { heading: 'My contribution', items: ['Maintain Ionic, Angular, JavaScript, and TypeScript workflows and their REST API integrations.', 'Implement platform-compliance upgrades, including Android SDK 36, Capacitor 8, native packages, Gradle tooling, and related plugins.', 'Support Android and iOS release readiness through builds, Capacitor sync, signing, provisioning, TestFlight, Google Play Console, and App Store Connect.', 'Update dependencies and support security testing and remediation.'] },
-      { heading: 'Across the delivery cycle', text: 'The work connects frontend behavior, native platform requirements, backend integration, QAT/UAT investigation, and store release preparation.' }
-    ], tech: 'Angular · Ionic · Capacitor · JavaScript · TypeScript · REST APIs · Android Studio · Xcode'
-  },
-  automation: {
-    category: '03 / Developer tools', title: 'Release automation',
-    intro: 'Turning repeatable release work into guided, reviewable workflows.',
-    sections: [
-      { heading: 'The context', text: 'Multi-repository release preparation involves branches, environment alignment, builds, merge requests, and careful handling of local work.' },
-      { heading: 'What I built', items: ['A PowerShell-based Git release assistant with a guided questionnaire for release preparation and post-production synchronization.', 'Repository and branch validation, temporary branch preparation, companion-module alignment, backend Maven builds, and GitLab merge-request creation.', 'Saved run state and resume behavior, local-change preservation, and explicit conflict-handling paths.', 'Local Android build launchers that package the current working tree and copy timestamped APKs into an output folder.'] },
-      { heading: 'Designed for review', text: 'The assistant prepares merge requests for human review. It does not approve or merge protected branches. Ambiguous conflict cases can stop for manual resolution.' }
-    ], tech: 'PowerShell · Git · GitLab · Maven · npm · Gulp · Capacitor · Gradle'
-  }
-};
+const QADA=0.5,QSEL='#scene';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const scenes=[];let running=false;
+// kind 'pin': progress through a sticky section. kind 'pass': from entering the bottom of the screen to leaving the top.
+// With reduced motion, a pinned scene jumps between its stops instead of moving.
+function scene(sel,fn,{kind='pin',stops}={}){$$(sel).forEach(el=>scenes.push({el,fn,kind,stops,p:null}))}
+function goal(s){const r=s.el.getBoundingClientRect(),v=innerHeight;let p=s.kind==='pin'?cl(-r.top/Math.max(1,r.height-v)):cl((v-r.top)/(v+r.height));
+ if(still)p=s.stops?s.stops.reduce((a,b)=>Math.abs(b-p)<Math.abs(a-p)?b:a):1;return p}
+function tick(){let more=false;for(const s of scenes){const g=goal(s);let p=s.p===null||still?g:s.p+(g-s.p)*.16;if(Math.abs(g-p)<.0004)p=g;else more=true;if(p!==s.p||s.dirty){s.p=p;s.dirty=false;s.fn(p,s.el)}}
+ if(more)requestAnimationFrame(tick);else running=false}
+function wake(){if(!running){running=true;requestAnimationFrame(tick)}}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.dirty=true);wake()});addEventListener('load',wake);
+// The Qada Tracker link lands at the right moment inside the pinned opening scene.
+const toQada=behavior=>{const t=$(QSEL);scrollTo({top:t.offsetTop+QADA*(t.offsetHeight-innerHeight),behavior})};
+$$('a[href="#qada"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toQada('auto')}));
+// Arriving from another page (the résumé links to qada-tracker.html) lands there too, unless the browser is restoring a scroll position.
+const nav=performance.getEntriesByType('navigation')[0];
+if(location.hash==='#qada'&&(!nav||nav.type==='navigate'))addEventListener('load',()=>requestAnimationFrame(()=>toQada('instant')));
 
-const root = document.documentElement;
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton = document.querySelector('#motion-toggle');
-let savedMotion;
-try { savedMotion = localStorage.getItem('portfolio-motion'); } catch { /* Browser storage may be unavailable. */ }
-let motionOff = savedMotion === 'off' ? true : savedMotion === 'on' ? false : motionPreference.matches;
-function applyMotion() {
-  root.classList.toggle('motion-off', motionOff);
-  root.classList.toggle('motion-enabled', !motionOff);
-  motionButton.setAttribute('aria-pressed', String(motionOff));
-  motionButton.setAttribute('aria-label', motionOff ? 'Enable animations' : 'Reduce animations');
-  motionButton.querySelector('span').textContent = motionOff ? 'off' : 'on';
-  if (motionOff) document.querySelector('.hero-art img').style.transform = '';
-}
-applyMotion();
-motionButton.addEventListener('click', () => {
-  motionOff = !motionOff;
-  try { localStorage.setItem('portfolio-motion', motionOff ? 'off' : 'on'); } catch { /* Preference still applies for this visit. */ }
-  applyMotion();
-});
-motionPreference.addEventListener('change', event => { motionOff = event.matches; applyMotion(); });
-
-if ('IntersectionObserver' in window) {
-  root.classList.add('js-motion');
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -15px 0px' });
-  document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
-}
-
-const navigationLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a, .header-contact')];
-const sections = [...document.querySelectorAll('main > section')];
-const progress = document.querySelector('.page-progress');
-const heroImage = document.querySelector('.hero-art img');
-let scrollQueued = false;
-let lastActive = '';
-function updateScroll() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-  progress.style.transform = `scaleX(${ratio})`;
-  const marker = window.innerHeight * 0.35;
-  let active = 'home';
-  sections.forEach(section => { if (section.getBoundingClientRect().top <= marker) active = section.id; });
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) active = 'contact';
-  if (active !== lastActive) {
-    navigationLinks.forEach(link => {
-      if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    lastActive = active;
-  }
-  if (!motionOff && window.innerWidth > 760 && window.scrollY < window.innerHeight) {
-    heroImage.style.transform = `translateY(${Math.min(window.scrollY * .09, 65)}px)`;
-  }
-  scrollQueued = false;
-}
-window.addEventListener('scroll', () => {
-  if (!scrollQueued) { requestAnimationFrame(updateScroll); scrollQueued = true; }
-}, { passive: true });
-window.addEventListener('resize', () => {
-  if (window.innerWidth <= 760) heroImage.style.transform = '';
-  updateScroll();
-  if (window.innerWidth > 760) closeMenu();
-}, { passive: true });
-updateScroll();
-
-const menuButton = document.querySelector('.menu-toggle');
-const mobileNavigation = document.querySelector('.mobile-nav');
-function closeMenu(restoreFocus = false) {
-  mobileNavigation.classList.remove('is-open');
-  mobileNavigation.inert = true;
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open navigation');
-  if (restoreFocus) menuButton.focus();
-}
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  mobileNavigation.classList.toggle('is-open', open);
-  mobileNavigation.inert = !open;
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-});
-mobileNavigation.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
-  event.preventDefault();
-  closeMenu();
-  const target = document.querySelector(link.hash);
-  if (target) {
-    history.pushState(null, '', link.hash);
-    target.scrollIntoView({ behavior: motionOff ? 'instant' : 'smooth', block: 'start' });
-    const heading = target.querySelector('h2');
-    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
-  }
-}));
-document.addEventListener('click', event => {
-  if (!event.target.closest('.site-header')) closeMenu();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
-});
-
-const dialog = document.querySelector('.project-dialog');
-let projectTrigger;
-document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
-  const project = projects[button.dataset.project];
-  projectTrigger = button;
-  document.querySelector('#dialog-category').textContent = project.category;
-  document.querySelector('#dialog-title').textContent = project.title;
-  document.querySelector('#dialog-intro').textContent = project.intro;
-  document.querySelector('#dialog-tech').textContent = project.tech;
-  const body = document.querySelector('#dialog-body');
-  body.replaceChildren();
-  project.sections.forEach(section => {
-    const heading = document.createElement('h3');
-    heading.textContent = section.heading;
-    body.append(heading);
-    if (section.text) {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = section.text;
-      body.append(paragraph);
-    }
-    if (section.items) {
-      const list = document.createElement('ul');
-      section.items.forEach(item => {
-        const element = document.createElement('li');
-        element.textContent = item;
-        list.append(element);
-      });
-      body.append(list);
-    }
-  });
-  dialog.showModal();
-  dialog.scrollTop = 0;
-  document.querySelector('.dialog-close').focus({ preventScroll: true });
-}));
-document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-});
-dialog.addEventListener('close', () => projectTrigger?.focus({ preventScroll: true }));
-
-let toastTimer;
-function showToast(message) {
-  const toast = document.querySelector('.toast');
-  clearTimeout(toastTimer);
-  toast.textContent = message;
-  toast.classList.add('visible');
-  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
-}
-document.querySelector('.copy-email').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText('zulhisyamsofi@gmail.com');
-    showToast('Email address copied');
-  } catch { showToast('Email: zulhisyamsofi@gmail.com'); }
-});
-
-const clock = document.querySelector('#local-time');
-const malaysiaTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hour12: false });
-function updateClock() {
-  const now = new Date();
-  clock.dateTime = now.toISOString();
-  clock.textContent = `${malaysiaTime.format(now)} MYT`;
-  document.querySelector('#year').textContent = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Kuala_Lumpur', year: 'numeric' }).format(now);
-}
-updateClock();
-setInterval(updateClock, 60000);
+const iso=$('.iso'),pls=$$('.pl').reverse(),lead=$('.lead'),keys=$$('.keys li'),intro=$('.intro'),h1=$('h1');
+const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o?'visible':'hidden'};
+scene('#top',p=>{
+ const W=innerWidth,H=innerHeight,m=W<821,open=ease(seg(p,.05,.6)),mv=ease(seg(p,.03,.42)),w=iso.offsetWidth;
+ iso.style.transform='translate('+W*(m?.5:mix(.72,.4,mv))+'px,'+H*(m?mix(.5,.36,mv):mix(.61,.56,mv))+'px) scale('+mix(m?1:1.12,m?.92:.88,mv)+') rotateX('+mix(50,57,mv)+'deg) rotateZ('+mix(-28,-42,mv)+'deg)';
+ const gap=w*mix(.05,m?.25:.33,open);pls.forEach((e,i)=>e.style.transform='translateZ('+(2-i)*gap+'px)');
+ show(intro,1-seg(p,.07,.16));h1.style.transform='scale('+mix(1,m?.5:.34,ease(seg(p,.05,.34)))+')';
+ let s='';keys.forEach((k,i)=>{const o=seg(p,.34+i*.08,.41+i*.08);show(k,o);if(!m&&o>0){const a=$('.a',pls[i]).getBoundingClientRect(),b=k.getBoundingClientRect(),st=lead.getBoundingClientRect(),x=a.left-st.left,y=a.top-st.top,X=b.left-st.left,Y=b.top-st.top+.5;s+='<circle cx="'+x+'" cy="'+y+'" r="4"/><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-o)+'" d="M'+x+' '+y+'L'+(X-36)+' '+Y+'H'+X+'"/>'}});lead.innerHTML=s;
+},{stops:[0,1]});
+const stops={flow:[12,112,212,312]};
+scene('.pj',(p,el)=>{const t=still?1:seg(p,.12,.62),a=$('.art',el),k=a.dataset.art;el.style.setProperty('--d',still?1:ease(seg(p,.02,.3)));
+ if(k==='flow'){const q=t*3,i=Math.min(2,Math.floor(q)),f=ease(cl((q-i-.25)/.5));$('.go',a).setAttribute('x',mix(stops.flow[i],stops.flow[i+1],f));$('.go',a).setAttribute('y',mix([170,118,66][i],[118,66,14][i],f))}
+ if(k==='apps'){$('.draw',a).style.setProperty('--o',1-seg(t,.1,.7));$$('.on',a).forEach(e=>e.style.opacity=seg(t,.7,.9))}
+ if(k==='rel')$$('.draw',a).forEach((e,i)=>e.style.setProperty('--o',1-seg(t,i*.15,.7+i*.15)))},{kind:'pass'});
+const zoom=$('.zoom'),phn=$('.zoom .phone'),ring=$('.ring'),arcs=$$('.arc'),mids=$$('.mid>div'),caps=$$('.cap'),imgs=$$('.zoom img');
+const mc=[.08,.12,.16,.2,.24,.3],cc=[.66,.78,.9];
+scene('#scene',p=>{
+ const W=innerWidth,H=innerHeight,m=W<821,w=phn.offsetWidth,pad=w*.022,iw=w-2*pad,k=iw/780;
+ ring.style.width=iw+'px';ring.style.height=iw*1688/780+'px';ring.style.left=ring.style.top=pad+'px';
+ const rx=pad+628*k,ry=pad+314*k,S=Math.min(W*.42,H*.36)/(72*k),t=ease(seg(p,.31,.48)),s=Math.exp(mix(Math.log(S),0,t)),q=(1-(s-1)/(S-1));
+ const fx=(m?W/2-w/2:W*.94-w-W*.08)+rx,fy=(m?Math.max(H-w*1.95,372):H*.54-w*1.05)+ry;
+ zoom.style.transform='translate('+(mix(W/2,fx,q)-rx*s)+'px,'+(mix(H*.54,fy,q)-ry*s)+'px) scale('+s+')';
+ phn.style.opacity=ease(seg(p,.36,.44));ring.style.opacity=1-seg(p,.475,.49);
+ arcs.forEach((a,i)=>a.setAttribute('stroke-dasharray',seg(p,.075+i*.04,.105+i*.04)+' 9'));
+ mids.forEach((e,i)=>show(e,still?+(p>=(i?mc[i-1]:-1)&&p<mc[i]):Math.min(i?seg(p,mc[i-1],mc[i-1]+.008):1,1-seg(p,mc[i]-.008,mc[i]))));
+ const lim=[.47,...cc,2];caps.forEach((e,i)=>show(e,still?+(p>=lim[i]&&p<lim[i+1]):Math.min(seg(p,lim[i],lim[i]+.014),1-seg(p,lim[i+1]-.014,lim[i+1]))));
+ imgs.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1-ease(seg(p,cc[i-1]-.022,cc[i-1]+.022)))*100+'% 0 0 0 round '+w*.095+'px)'});
+},{stops:[0,.1,.14,.18,.22,.27,.55,.72,.84,1]});
+scene('.g',(p,el)=>$('.bar',el).style.transform='scaleX('+ease(seg(p,.04,.4))+')',{kind:'pass'});
+wake()
