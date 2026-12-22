@@ -2,11 +2,11 @@
   "name": "hisyam-sofi-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Hisyam Sofi's minimal liquid glass engineering portfolio",
+  "description": "Hisyam Sofi personal portfolio",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check dist/app.js && node --check dist/theme.js"
+    "check": "node --check dist/app.js"
   },
   "engines": { "node": ">=20" }
 }
