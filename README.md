@@ -22,6 +22,10 @@ Open http://127.0.0.1:4173 and reload after editing.
 - `dist/qada-tracker.html`: forwards the address used on the résumé to the Qada Tracker section.
 - `dist/assets/`: Host Grotesk, the app screens, favicon and social preview.
 
+## Light and dark
+
+The page follows the device setting until the visitor uses the header button, which saves their choice in `localStorage`. A small script in the page head sets `data-theme` before first paint. Every colour is a variable at the top of the second block in `dist/styles.css`. Without JavaScript the page is light.
+
 Pushing to `master` deploys `dist/` to GitHub Pages.
 
 ## Scroll animation
@@ -30,6 +34,6 @@ Pushing to `master` deploys `dist/` to GitHub Pages.
 
 ## Content
 
-Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from version 1.37.0 with sample records and sample prayer times. Test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
+Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from the version 1.38.0 web build in its default Mint grid theme, light and dark, with sample records and sample prayer times. The large ring lines up with the small one on the Today screen, so recapturing at another size means updating its position in `dist/index.html` and `dist/app.js`. Test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
 
 Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`.
