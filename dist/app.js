@@ -1,4 +1,3 @@
-const QADA=0.5,QSEL='#scene';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -12,12 +11,13 @@ function tick(){let more=false;for(const s of scenes){const g=goal(s);let p=s.p=
  if(more)requestAnimationFrame(tick);else running=false}
 function wake(){if(!running){running=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.dirty=true);wake()});addEventListener('load',wake);
-// The Qada Tracker link lands at the right moment inside the pinned opening scene.
-const toQada=behavior=>{const t=$(QSEL);scrollTo({top:t.offsetTop+QADA*(t.offsetHeight-innerHeight),behavior})};
-$$('a[href="#qada"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toQada('auto')}));
+// Links to a showcase land at the right moment inside its pinned scene.
+const spots={'#qada':['#scene',.5],'#budget':['#money',.62]};
+const toSpot=(hash,behavior)=>{const [sel,at]=spots[hash],t=$(sel);scrollTo({top:t.offsetTop+at*(t.offsetHeight-innerHeight),behavior})};
+for(const hash in spots)$$('a[href="'+hash+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSpot(hash,'auto')}));
 // Arriving from another page (the résumé links to qada-tracker.html) lands there too, unless the browser is restoring a scroll position.
 const nav=performance.getEntriesByType('navigation')[0];
-if(location.hash==='#qada'&&(!nav||nav.type==='navigate'))addEventListener('load',()=>requestAnimationFrame(()=>toQada('instant')));
+if(Object.hasOwn(spots,location.hash)&&(!nav||nav.type==='navigate'))addEventListener('load',()=>requestAnimationFrame(()=>toSpot(location.hash,'instant')));
 
 // Light or dark. The script in the page head applies the saved choice, or the device setting, before first paint.
 // Until the visitor uses the button, the page keeps following the device.
@@ -42,7 +42,7 @@ scene('.pj',(p,el)=>{const t=still?1:seg(p,.12,.62),a=$('.art',el),k=a.dataset.a
  if(k==='flow'){const q=t*3,i=Math.min(2,Math.floor(q)),f=ease(cl((q-i-.25)/.5));$('.go',a).setAttribute('x',mix(stops.flow[i],stops.flow[i+1],f));$('.go',a).setAttribute('y',mix([170,118,66][i],[118,66,14][i],f))}
  if(k==='apps'){$('.draw',a).style.setProperty('--o',1-seg(t,.1,.7));$$('.on',a).forEach(e=>e.style.opacity=seg(t,.7,.9))}
  if(k==='rel')$$('.draw',a).forEach((e,i)=>e.style.setProperty('--o',1-seg(t,i*.15,.7+i*.15)))},{kind:'pass'});
-const zoom=$('.zoom'),phn=$('.zoom .phone'),ring=$('.ring'),arcs=$$('.arc'),mids=$$('.mid>div'),caps=$$('.cap'),scrs=$$('.scr');
+const qada=$('#scene'),zoom=$('.zoom',qada),phn=$('.phone',qada),ring=$('.ring'),arcs=$$('.arc'),mids=$$('.mid>div',qada),caps=$$('.cap',qada),scrs=$$('.scr',qada);
 const mc=[.08,.12,.16,.2,.24,.3],cc=[.66,.78,.9];
 scene('#scene',p=>{
  const W=innerWidth,H=innerHeight,m=W<821,w=phn.offsetWidth,pad=w*.022,iw=w-2*pad,k=iw/780;
@@ -56,5 +56,28 @@ scene('#scene',p=>{
  const lim=[.47,...cc,2];caps.forEach((e,i)=>show(e,still?+(p>=lim[i]&&p<lim[i+1]):Math.min(seg(p,lim[i],lim[i]+.014),1-seg(p,lim[i+1]-.014,lim[i+1]))));
  scrs.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1-ease(seg(p,cc[i-1]-.022,cc[i-1]+.022)))*100+'% 0 0 0 round '+w*.095+'px)'});
 },{stops:[0,.1,.14,.18,.22,.27,.55,.72,.84,1]});
+// Shared by the later showcases. between() shows one item at a time, and wipe() reveals each screen over the last.
+const between=(els,cuts,p,f)=>els.forEach((e,i)=>show(e,still?+(p>=cuts[i]&&p<cuts[i+1]):Math.min(cuts[i]>0?seg(p,cuts[i],cuts[i]+f):1,1-seg(p,cuts[i+1]-f,cuts[i+1]))));
+const wipe=(els,cuts,p,r)=>els.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1-ease(seg(p,cuts[i-1]-.025,cuts[i-1]+.025)))*100+'% 0 0 0 round '+r+'px)'});
+// Places el so that the point (x,y) of its drawing sits at (X,Y) on screen, with k pixels a unit, at scale s.
+const aim=(el,x,y,X,Y,k,s,pad=0)=>el.style.transform='translate('+(X-(pad+x*k)*s)+'px,'+(Y-(pad+y*k)*s)+'px) scale('+s+')';
+// Budget Tracker: a spend is typed, the budget answers, then both bubbles shrink into the Chat screen.
+const cash=$('#money'),cashZoom=$('.zoom',cash),cashPhone=$('.phone',cash),say=$('.say'),typed=$$('.t',say),caret=$('.caret'),reply=$('.theirs',say),cashMids=$$('.mid>div',cash),cashCaps=$$('.cap',cash),cashScrs=$$('.scr',cash);
+const ends=[243,...typed.map(e=>{const b=e.getBBox();return b.x+b.width+1.4})];
+scene('#money',p=>{
+ const W=innerWidth,H=innerHeight,m=W<821,w=cashPhone.offsetWidth,pad=w*.022,k=(w-2*pad)/390;
+ Object.assign(say.style,{width:390*k+'px',height:844*k+'px',left:pad+'px',top:pad+'px'});
+ const back=ease(seg(p,.24,.34)),t=ease(seg(p,.42,.56));
+ const near=Math.min(W*(m?.86:.6)/147,H*.42/66)/k,both=Math.min(W*(m?.9:.72)/354,H*.5/138)/k;
+ const left=m?W/2-w/2:W*.09,top=m?Math.max(H-w*1.95,384):H*.54-w*1.05;
+ const x=mix(298.5,195,back),y=mix(576,612,back),s=Math.exp(mix(mix(Math.log(near),Math.log(both),back),0,t));
+ aim(cashZoom,x,y,mix(W/2,left+pad+x*k,t),mix(H*.66,top+pad+y*k,t),k,s,pad);
+ const n=Math.floor(seg(p,.07,.2)*typed.length+.001);typed.forEach((e,i)=>e.style.opacity=+(i<n));
+ caret.setAttribute('x',ends[n]);caret.setAttribute('y',n>5?566:557);caret.style.opacity=+(p<.21);
+ $('.sub',say).style.opacity=seg(p,.2,.23);
+ const a=ease(seg(p,.31,.38));reply.style.opacity=a;reply.style.transform='translateY('+(1-a)*26+'px)';
+ cashPhone.style.opacity=ease(seg(p,.47,.55));say.style.opacity=1-seg(p,.565,.58);
+ between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.74,.87,2],p,.015);wipe(cashScrs,[.74,.87],p,w*.095);
+},{stops:[0,.235,.4,.65,.8,1]});
 scene('.g',(p,el)=>$('.bar',el).style.transform='scaleX('+ease(seg(p,.04,.4))+')',{kind:'pass'});
 wake()
