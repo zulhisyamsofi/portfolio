@@ -36,6 +36,8 @@ Pushing to `master` deploys `dist/` to GitHub Pages.
 
 Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from the version 1.38.0 web build in its default Mint grid theme, light and dark, with sample records and sample prayer times. The large ring lines up with the small one on the Today screen, so recapturing at another size means updating its position in `dist/index.html` and `dist/app.js`. Budget Tracker screens were captured the same way from the version 0.3.0 web app in its default Blue and yellow look, at 390 by 844, with sample records restored from a backup file. The two large bubbles are outlines of the app's own Onest type, in the screen's own units, so they land on the bubbles in the Chat screen. Recapturing with other records means redrawing them.
 
+Release automation screens are renders of the real app with invented module, branch, change and file names. Its source is private. The large step list lines up with the one on the merge request screen.
+
 Qada Tracker test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
 
 Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`. Onest, used as outlines in the Budget Tracker bubbles, has the same license; see `dist/assets/Onest-OFL.txt`.

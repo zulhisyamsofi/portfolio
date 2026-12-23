@@ -12,7 +12,7 @@ function tick(){let more=false;for(const s of scenes){const g=goal(s);let p=s.p=
 function wake(){if(!running){running=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.dirty=true);wake()});addEventListener('load',wake);
 // Links to a showcase land at the right moment inside its pinned scene.
-const spots={'#qada':['#scene',.5],'#budget':['#money',.62]};
+const spots={'#qada':['#scene',.5],'#budget':['#money',.62],'#release':['#ship',.68]};
 const toSpot=(hash,behavior)=>{const [sel,at]=spots[hash],t=$(sel);scrollTo({top:t.offsetTop+at*(t.offsetHeight-innerHeight),behavior})};
 for(const hash in spots)$$('a[href="'+hash+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSpot(hash,'auto')}));
 // Arriving from another page (the résumé links to qada-tracker.html) lands there too, unless the browser is restoring a scroll position.
@@ -41,7 +41,7 @@ const stops={flow:[12,112,212,312]};
 scene('.pj',(p,el)=>{const t=still?1:seg(p,.12,.62),a=$('.art',el),k=a.dataset.art;el.style.setProperty('--d',still?1:ease(seg(p,.02,.3)));
  if(k==='flow'){const q=t*3,i=Math.min(2,Math.floor(q)),f=ease(cl((q-i-.25)/.5));$('.go',a).setAttribute('x',mix(stops.flow[i],stops.flow[i+1],f));$('.go',a).setAttribute('y',mix([170,118,66][i],[118,66,14][i],f))}
  if(k==='apps'){$('.draw',a).style.setProperty('--o',1-seg(t,.1,.7));$$('.on',a).forEach(e=>e.style.opacity=seg(t,.7,.9))}
- if(k==='rel')$$('.draw',a).forEach((e,i)=>e.style.setProperty('--o',1-seg(t,i*.15,.7+i*.15)))},{kind:'pass'});
+},{kind:'pass'});
 const qada=$('#scene'),zoom=$('.zoom',qada),phn=$('.phone',qada),ring=$('.ring'),arcs=$$('.arc'),mids=$$('.mid>div',qada),caps=$$('.cap',qada),scrs=$$('.scr',qada);
 const mc=[.08,.12,.16,.2,.24,.3],cc=[.66,.78,.9];
 scene('#scene',p=>{
@@ -79,5 +79,22 @@ scene('#money',p=>{
  cashPhone.style.opacity=ease(seg(p,.47,.55));say.style.opacity=1-seg(p,.565,.58);
  between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.74,.87,2],p,.015);wipe(cashScrs,[.74,.87],p,w*.095);
 },{stops:[0,.235,.4,.65,.8,1]});
+// Release automation: a change moves through five steps, which then shrink into the app's own step list.
+const ship=$('#ship'),shipZoom=$('.zoom',ship),win=$('.win'),steps=$('.steps'),shipMids=$$('.mid>div',ship),shipCaps=$$('.cap',ship),shipScrs=$$('.scr',ship);
+const runs=$$('.run',steps),ticks=$$('.tick',steps),rings=$$('.stop',steps),fulls=$$('.full',steps),names=$$('text',steps);
+scene('#ship',p=>{
+ const W=innerWidth,H=innerHeight,m=W<821,w=win.offsetWidth,k=w/1120,t=ease(seg(p,.5,.62)),far=(m?.84:.8)*W/((m?670:723)*k);
+ const left=m?W*.05-240*k:W*.96-w,top=m?Math.max(H-w*.66,390):H*.54-w*.321,x=m?594:620;
+ aim(shipZoom,x,107,mix(W/2,left+x*k,t),mix(H*.33,top+107*k,t),k,Math.exp(mix(Math.log(far),0,t)));
+ // Step i is current from at(i) to at(i+1).
+ const at=i=>.08+i*.08;
+ fulls.forEach((e,i)=>e.style.opacity=i<4?Math.min(seg(p,at(i),at(i)+.01),1-seg(p,at(i+1)-.03,at(i+1)-.02)):seg(p,at(4),at(4)+.01));
+ rings.forEach((e,i)=>e.style.opacity=1-seg(p,at(i),at(i)+.01));
+ ticks.forEach((e,i)=>{const q=seg(p,at(i+1)-.03,at(i+1)-.01);e.style.setProperty('--o',1-q);e.style.opacity=+(q>0)});
+ runs.forEach((e,i)=>e.style.setProperty('--o',1-seg(p,at(i+1)-.035,at(i+1))));
+ names.forEach((e,i)=>e.style.opacity=mix(.55,1,Math.min(seg(p,at(i),at(i)+.01),i<4?1-seg(p,at(i+1)-.01,at(i+1)):1)));
+ win.style.opacity=ease(seg(p,.56,.62));steps.style.opacity=1-seg(p,.6,.63);
+ between(shipMids,[0,...[0,1,2,3,4].map(at),.52],p,.008);between(shipCaps,[.62,.77,.89,2],p,.014);wipe(shipScrs,[.77,.89],p,10);
+},{stops:[0,.1,.18,.26,.34,.45,.7,.83,1]});
 scene('.g',(p,el)=>$('.bar',el).style.transform='scaleX('+ease(seg(p,.04,.4))+')',{kind:'pass'});
 wake()
