@@ -184,6 +184,9 @@ h2{font-size:clamp(42px,6.8vw,112px);margin-left:-.04em}
 .end h2{font-size:clamp(46px,11.6vw,196px);padding-inline:var(--g)}
 .end .links{padding:36px var(--g) 90px;font-size:clamp(18px,2vw,28px)}
 .foot{border-top:1px solid #ffffff80}
+.top nav a{white-space:nowrap}
+@media(max-width:1000px){.top nav a:nth-child(n+2):nth-child(-n+3){display:none}
+}
 @media(max-width:820px){.top nav a:nth-child(n+2):nth-child(-n+4){display:none}
 #money .cap{left:var(--g);width:auto}
 .grid{grid-template-columns:repeat(3,1fr)}
