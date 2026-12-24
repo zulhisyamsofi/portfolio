@@ -42,16 +42,30 @@ scene('.pj',(p,el)=>{const t=still?1:seg(p,.12,.62),a=$('.art',el),k=a.dataset.a
  if(k==='flow'){const q=t*3,i=Math.min(2,Math.floor(q)),f=ease(cl((q-i-.25)/.5));$('.go',a).setAttribute('x',mix(stops.flow[i],stops.flow[i+1],f));$('.go',a).setAttribute('y',mix([170,118,66][i],[118,66,14][i],f))}
  if(k==='apps'){$('.draw',a).style.setProperty('--o',1-seg(t,.1,.7));$$('.on',a).forEach(e=>e.style.opacity=seg(t,.7,.9))}
 },{kind:'pass'});
-const qada=$('#scene'),zoom=$('.zoom',qada),phn=$('.phone',qada),ring=$('.ring'),arcs=$$('.arc'),mids=$$('.mid>div',qada),caps=$$('.cap',qada),scrs=$$('.scr',qada);
+const qada=$('#scene'),zoom=$('.zoom',qada),phn=$('.phone',qada),ring=$('.ring'),tracks=$$('.track',ring),arcs=$$('.arc'),dones=$$('.done',ring),mids=$$('.mid>div',qada),caps=$$('.cap',qada),scrs=$$('.scr',qada);
 const mc=[.08,.12,.16,.2,.24,.3],cc=[.66,.78,.9];
+// Five prayers as one ring, which opens at the top and straightens into the column of Done buttons on the Today screen.
+// Units are pixels of that screen: the middle button is centred on (520,788), and each one is 130 by 176, 232 below the last.
+const DX=520,DY=788,GAP=232,RAD=5*GAP/(2*Math.PI);
+// Outline of prayer i, filled from its start by f, with the ring opened by u.
+function strip(i,f,u){
+ const len=mix(187,176,u)*f,half=mix(54,130,u)/2,r=Math.min(28*u,len/2),from=(i-2)*GAP-mix(187,176,u)/2,bend=(1-u)/RAD,head=mix(Math.PI,Math.PI/2,u),pts=[];
+ const put=(s,v)=>{const a=head+bend*s/2,h=bend*s/2,c=s*(Math.abs(h)<1e-6?1:Math.sin(h)/h),t=head+bend*s;pts.push((DX+c*Math.cos(a)-v*Math.sin(t)).toFixed(1)+' '+(DY+RAD*(1-u)+c*Math.sin(a)+v*Math.cos(t)).toFixed(1))};
+ const corner=(s,v,a)=>{for(let j=0;j<=6;j++){const b=a+j*Math.PI/12;put(s+r*Math.cos(b),v+r*Math.sin(b))}},side=(a,b,v)=>{for(let j=1;j<12;j++)put(mix(a,b,j/12),v)};
+ const a=from+r,b=from+len-r,w=half-r;
+ corner(b,w,0);side(b,a,half);corner(a,w,Math.PI/2);corner(a,-w,Math.PI);side(a,b,-half);corner(b,-w,Math.PI*1.5);
+ return 'M'+pts.join('L')+'Z'}
 scene('#scene',p=>{
  const W=innerWidth,H=innerHeight,m=W<821,w=phn.offsetWidth,pad=w*.022,iw=w-2*pad,k=iw/780;
  ring.style.width=iw+'px';ring.style.height=iw*1688/780+'px';ring.style.left=ring.style.top=pad+'px';
- const rx=pad+680*k,ry=pad+84*k,S=Math.min(W*.42,H*.36)/(51.6*k),t=ease(seg(p,.31,.48)),s=Math.exp(mix(Math.log(S),0,t)),q=(1-(s-1)/(S-1));
+ const rx=pad+DX*k,ry=pad+DY*k,S=Math.min(W*.42,H*.36)/(RAD*k),t=ease(seg(p,.31,.48)),s=Math.exp(mix(Math.log(S),0,t)),q=(1-(s-1)/(S-1));
  const fx=(m?W/2-w/2:W*.94-w-W*.08)+rx,fy=(m?Math.max(H-w*1.95,372):H*.54-w*1.05)+ry;
  zoom.style.transform='translate('+(mix(W/2,fx,q)-rx*s)+'px,'+(mix(H*.54,fy,q)-ry*s)+'px) scale('+s+')';
- phn.style.opacity=ease(seg(p,.36,.44));ring.style.opacity=1-seg(p,.475,.49);
- arcs.forEach((a,i)=>a.setAttribute('stroke-dasharray',58*seg(p,.075+i*.04,.105+i*.04)+' 999'));
+ phn.style.opacity=ease(seg(p,.4,.445));ring.style.opacity=1-seg(p,.475,.49);
+ const u=ease(seg(p,.31,.435));
+ tracks.forEach((e,i)=>e.setAttribute('d',strip(i,1,u)));
+ arcs.forEach((e,i)=>{const f=seg(p,.075+i*.04,.105+i*.04);e.setAttribute('d',f?strip(i,f,u):'')});
+ dones.forEach(e=>e.style.opacity=seg(p,.44,.465));
  mids.forEach((e,i)=>show(e,still?+(p>=(i?mc[i-1]:-1)&&p<mc[i]):Math.min(i?seg(p,mc[i-1],mc[i-1]+.008):1,1-seg(p,mc[i]-.008,mc[i]))));
  const lim=[.47,...cc,2];caps.forEach((e,i)=>show(e,still?+(p>=lim[i]&&p<lim[i+1]):Math.min(seg(p,lim[i],lim[i]+.014),1-seg(p,lim[i+1]-.014,lim[i+1]))));
  scrs.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1-ease(seg(p,cc[i-1]-.022,cc[i-1]+.022)))*100+'% 0 0 0 round '+w*.095+'px)'});
@@ -63,22 +77,22 @@ const wipe=(els,cuts,p,r)=>els.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1
 const aim=(el,x,y,X,Y,k,s,pad=0)=>el.style.transform='translate('+(X-(pad+x*k)*s)+'px,'+(Y-(pad+y*k)*s)+'px) scale('+s+')';
 // Budget Tracker: a spend is typed, the budget answers, then both bubbles shrink into the Chat screen.
 const cash=$('#money'),cashZoom=$('.zoom',cash),cashPhone=$('.phone',cash),say=$('.say'),typed=$$('.t',say),caret=$('.caret'),reply=$('.theirs',say),cashMids=$$('.mid>div',cash),cashCaps=$$('.cap',cash),cashScrs=$$('.scr',cash);
-const ends=[243,...typed.map(e=>{const b=e.getBBox();return b.x+b.width+1.4})];
+const ends=[239,...typed.map(e=>{const b=e.getBBox();return b.x+b.width+1.4})];
 scene('#money',p=>{
  const W=innerWidth,H=innerHeight,m=W<821,w=cashPhone.offsetWidth,pad=w*.022,k=(w-2*pad)/390;
  Object.assign(say.style,{width:390*k+'px',height:844*k+'px',left:pad+'px',top:pad+'px'});
  const back=ease(seg(p,.24,.34)),t=ease(seg(p,.42,.56));
- const near=Math.min(W*(m?.86:.6)/147,H*.42/66)/k,both=Math.min(W*(m?.9:.72)/354,H*.5/138)/k;
+ const near=Math.min(W*(m?.86:.6)/150,H*.42/66)/k,both=Math.min(W*(m?.9:.72)/354,H*.5/142)/k;
  const left=m?W/2-w/2:W*.09,top=m?Math.max(H-w*1.95,384):H*.54-w*1.05;
- const x=mix(298.5,195,back),y=mix(576,612,back),s=Math.exp(mix(mix(Math.log(near),Math.log(both),back),0,t));
+ const x=mix(297,195,back),y=mix(572,610,back),s=Math.exp(mix(mix(Math.log(near),Math.log(both),back),0,t));
  aim(cashZoom,x,y,mix(W/2,left+pad+x*k,t),mix(H*.66,top+pad+y*k,t),k,s,pad);
  const n=Math.floor(seg(p,.07,.2)*typed.length+.001);typed.forEach((e,i)=>e.style.opacity=+(i<n));
- caret.setAttribute('x',ends[n]);caret.setAttribute('y',n>5?566:557);caret.style.opacity=+(p<.21);
+ caret.setAttribute('x',ends[n]);caret.setAttribute('y',n>5?563:553);caret.style.opacity=+(p<.21);
  $('.sub',say).style.opacity=seg(p,.2,.23);
  const a=ease(seg(p,.31,.38));reply.style.opacity=a;reply.style.transform='translateY('+(1-a)*26+'px)';
  cashPhone.style.opacity=ease(seg(p,.47,.55));say.style.opacity=1-seg(p,.565,.58);
- between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.74,.87,2],p,.015);wipe(cashScrs,[.74,.87],p,w*.095);
-},{stops:[0,.235,.4,.65,.8,1]});
+ between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.69,.8,.9,2],p,.014);wipe(cashScrs,[.69,.8,.9],p,w*.095);
+},{stops:[0,.235,.4,.62,.75,.85,1]});
 // Release automation: a change moves through five steps, which then shrink into the app's own step list.
 const ship=$('#ship'),shipZoom=$('.zoom',ship),win=$('.win'),steps=$('.steps'),shipMids=$$('.mid>div',ship),shipCaps=$$('.cap',ship),shipScrs=$$('.scr',ship);
 const runs=$$('.run',steps),ticks=$$('.tick',steps),rings=$$('.stop',steps),fulls=$$('.full',steps),names=$$('text',steps);
