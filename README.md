@@ -40,4 +40,8 @@ Release automation screens are renders of the real app with invented module, bra
 
 Qada Tracker test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
 
-Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`. Onest, used as outlines in the Budget Tracker bubbles, has the same license; see `dist/assets/Onest-OFL.txt`.
+Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`. Onest, used as outlines in the Budget Tracker bubbles, has the same license; see `dist/assets/Onest-OFL.txt`. The emoji in those bubbles and screens is from Google's Noto Emoji, also under the SIL Open Font License; see `dist/assets/NotoEmoji-OFL.txt`.
+
+## Licence
+
+Copyright 2026 Hisyam Sofi. All rights reserved. The code is public to read, not to reuse; see `LICENSE`. The fonts and emoji keep their own licences.
