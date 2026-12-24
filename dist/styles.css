@@ -137,13 +137,13 @@ h2{font-size:clamp(42px,6.8vw,112px);margin-left:-.04em}
 .scr+.scr{position:absolute;inset:calc(var(--w)*.022)}
 [data-theme=dark] .scr .light,:root:not([data-theme=dark]) .scr .dark{display:none}
 .ring{position:absolute;overflow:visible;pointer-events:none}
-.ring circle{fill:none;stroke-width:15}
-.ring .track{stroke:var(--appsoft)}
-.ring .arc{stroke:var(--appink)}
-[data-theme=dark] .ring .arc{stroke:var(--mint)}
+.ring .track{fill:var(--appsoft)}
+.ring .arc{fill:var(--appink)}
+[data-theme=dark] .ring .arc{fill:var(--mint)}
+.ring .done{fill:none;stroke:var(--app);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
 [data-theme=dark] #scene .btn{background:var(--mint)}
 /* Budget Tracker uses the app's own Blue and yellow look. The two bubbles are drawn to land on the ones in the screen. */
-#money{height:560vh}
+#money{height:630vh}
 #money .stage{background:var(--cash);color:var(--cashink);--btn:var(--mine);--onbtn:#fff}
 #money .scr{background:var(--cash)}
 .say{position:absolute;overflow:visible;pointer-events:none}
