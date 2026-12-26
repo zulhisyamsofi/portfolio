@@ -34,14 +34,14 @@ Pushing to `master` deploys `dist/` to GitHub Pages.
 
 ## Content
 
-Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from the version 1.43.0 web build in its default Mint grid theme, light and dark, with sample records and sample prayer times. The large ring straightens into the column of Done buttons on the Today screen, so recapturing at another size means updating their position in `dist/app.js` and the check marks in `dist/index.html`. Budget Tracker screens were captured the same way from the version 0.13.0 web app in its default Blue and yellow look, at 390 by 844, with sample records restored from a backup file. The two large bubbles are outlines of the app's own Onest type, with the emoji as a small picture, in the screen's own units, so they land on the bubbles in the Chat screen. Recapturing with other records means redrawing them.
+Experience, education and skills follow the résumé of December 2026. Qada Tracker screens were captured from the version 1.43.0 web build in its default Mint grid theme, light and dark, with sample records and sample prayer times. The large ring straightens into the column of Done buttons on the Today screen, so recapturing at another size means updating their position in `dist/app.js` and the check marks in `dist/index.html`. Budget Tracker screens were captured the same way from the version 0.28.0 web app in its default Blue and yellow look, at 390 by 844, with sample records restored from a backup file. The two large bubbles are outlines of the app's own Onest type, in the screen's own units, so they land on the bubbles in the Chat screen. Recapturing with other records means redrawing them.
 
 Release automation screens are renders of the real app with invented module, branch, change and file names. Its source is private. The large step list lines up with the one on the merge request screen.
 
 Qada Tracker test counts come from its published 1.35.0 validation baseline. The project line drawings are illustrations.
 
-Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`. Onest, used as outlines in the Budget Tracker bubbles, has the same license; see `dist/assets/Onest-OFL.txt`. The emoji in those bubbles and screens is from Google's Noto Emoji, also under the SIL Open Font License; see `dist/assets/NotoEmoji-OFL.txt`.
+Host Grotesk is self-hosted under the SIL Open Font License; see `dist/assets/HostGrotesk-OFL.txt`. Onest, used as outlines in the Budget Tracker bubbles, has the same license; see `dist/assets/Onest-OFL.txt`.
 
 ## Licence
 
-Copyright 2026 Hisyam Sofi. All rights reserved. The code is public to read, not to reuse; see `LICENSE`. The fonts and emoji keep their own licences.
+Copyright 2026 Hisyam Sofi. All rights reserved. The code is public to read, not to reuse; see `LICENSE`. The fonts keep their own licences.
