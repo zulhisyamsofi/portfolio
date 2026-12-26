@@ -12,7 +12,7 @@ function tick(){let more=false;for(const s of scenes){const g=goal(s);let p=s.p=
 function wake(){if(!running){running=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.dirty=true);wake()});addEventListener('load',wake);
 // Links to a showcase land at the right moment inside its pinned scene.
-const spots={'#qada':['#scene',.5],'#budget':['#money',.62],'#release':['#ship',.68]};
+const spots={'#qada':['#scene',.5],'#budget':['#money',.6],'#release':['#ship',.68]};
 const toSpot=(hash,behavior)=>{const [sel,at]=spots[hash],t=$(sel);scrollTo({top:t.offsetTop+at*(t.offsetHeight-innerHeight),behavior})};
 for(const hash in spots)$$('a[href="'+hash+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSpot(hash,'auto')}));
 // Arriving from another page (the résumé links to qada-tracker.html) lands there too, unless the browser is restoring a scroll position.
@@ -77,22 +77,22 @@ const wipe=(els,cuts,p,r)=>els.forEach((e,i)=>{if(i)e.style.clipPath='inset('+(1
 const aim=(el,x,y,X,Y,k,s,pad=0)=>el.style.transform='translate('+(X-(pad+x*k)*s)+'px,'+(Y-(pad+y*k)*s)+'px) scale('+s+')';
 // Budget Tracker: a spend is typed, the budget answers, then both bubbles shrink into the Chat screen.
 const cash=$('#money'),cashZoom=$('.zoom',cash),cashPhone=$('.phone',cash),say=$('.say'),typed=$$('.t',say),caret=$('.caret'),reply=$('.theirs',say),cashMids=$$('.mid>div',cash),cashCaps=$$('.cap',cash),cashScrs=$$('.scr',cash);
-const ends=[239,...typed.map(e=>{const b=e.getBBox();return b.x+b.width+1.4})];
+const ends=[215,...typed.map(e=>{const b=e.getBBox();return b.x+b.width+1.4})];
 scene('#money',p=>{
  const W=innerWidth,H=innerHeight,m=W<821,w=cashPhone.offsetWidth,pad=w*.022,k=(w-2*pad)/390;
  Object.assign(say.style,{width:390*k+'px',height:844*k+'px',left:pad+'px',top:pad+'px'});
  const back=ease(seg(p,.24,.34)),t=ease(seg(p,.42,.56));
- const near=Math.min(W*(m?.86:.6)/150,H*.42/66)/k,both=Math.min(W*(m?.9:.72)/354,H*.5/142)/k;
+ const near=Math.min(W*(m?.86:.6)/173,H*.42/66)/k,both=Math.min(W*(m?.9:.72)/354,H*.5/142)/k;
  const left=m?W/2-w/2:W*.09,top=m?Math.max(H-w*1.95,384):H*.54-w*1.05;
- const x=mix(297,195,back),y=mix(572,610,back),s=Math.exp(mix(mix(Math.log(near),Math.log(both),back),0,t));
+ const x=mix(285,195,back),y=mix(520,558,back),s=Math.exp(mix(mix(Math.log(near),Math.log(both),back),0,t));
  aim(cashZoom,x,y,mix(W/2,left+pad+x*k,t),mix(H*.66,top+pad+y*k,t),k,s,pad);
  const n=Math.floor(seg(p,.07,.2)*typed.length+.001);typed.forEach((e,i)=>e.style.opacity=+(i<n));
- caret.setAttribute('x',ends[n]);caret.setAttribute('y',n>5?563:553);caret.style.opacity=+(p<.21);
+ caret.setAttribute('x',ends[n]);caret.style.opacity=+(p<.21);
  $('.sub',say).style.opacity=seg(p,.2,.23);
  const a=ease(seg(p,.31,.38));reply.style.opacity=a;reply.style.transform='translateY('+(1-a)*26+'px)';
  cashPhone.style.opacity=ease(seg(p,.47,.55));say.style.opacity=1-seg(p,.565,.58);
- between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.69,.8,.9,2],p,.014);wipe(cashScrs,[.69,.8,.9],p,w*.095);
-},{stops:[0,.235,.4,.62,.75,.85,1]});
+ between(cashMids,[0,.075,.3,.43],p,.01);between(cashCaps,[.55,.66,.755,.845,.925,2],p,.014);wipe(cashScrs,[.66,.755,.845,.925],p,w*.095);
+},{stops:[0,.235,.4,.6,.71,.8,.885,1]});
 // Release automation: a change moves through five steps, which then shrink into the app's own step list.
 const ship=$('#ship'),shipZoom=$('.zoom',ship),win=$('.win'),steps=$('.steps'),shipMids=$$('.mid>div',ship),shipCaps=$$('.cap',ship),shipScrs=$$('.scr',ship);
 const runs=$$('.run',steps),ticks=$$('.tick',steps),rings=$$('.stop',steps),fulls=$$('.full',steps),names=$$('text',steps);

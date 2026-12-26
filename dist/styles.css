@@ -144,7 +144,7 @@ h2{font-size:clamp(42px,6.8vw,112px);margin-left:-.04em}
 .ring .done{fill:none;stroke:var(--app);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
 [data-theme=dark] #scene .btn{background:var(--mint)}
 /* Budget Tracker uses the app's own Blue and yellow look. The two bubbles are drawn to land on the ones in the screen. */
-#money{height:630vh}
+#money{height:690vh}
 #money .stage{background:var(--cash);color:var(--cashink);--btn:var(--mine);--onbtn:#fff}
 #money .scr{background:var(--cash)}
 .say{position:absolute;overflow:visible;pointer-events:none}
@@ -152,6 +152,7 @@ h2{font-size:clamp(42px,6.8vw,112px);margin-left:-.04em}
 .say .mine .b{fill:var(--mine)}
 .say .theirs path{fill:#12204a}
 .say .theirs .b{fill:#ffd84a}
+.say .theirs .cat{fill:#ba1f00}
 /* Release automation. The five steps are drawn to land on the ones in the window. */
 #ship{height:600vh}
 #ship .stage{background:var(--ship);color:var(--shipink)}
@@ -237,7 +238,8 @@ h2{font-size:clamp(42px,6.8vw,112px);margin-left:-.04em}
 .cap{top:82px;transform:none;width:auto;right:var(--g)}
 .cap h3{font-size:clamp(46px,15vw,96px)}
 .cap p{margin-top:10px;font-size:16px}
-.cap .cta{margin-top:10px}
+.cap .cta{margin-top:10px;gap:10px 12px}
+.cap .btn{padding:0 16px}
 .facts{gap:14px}
 .facts p{font-size:15px}
 .g .d{grid-template-columns:1fr;gap:4px}
